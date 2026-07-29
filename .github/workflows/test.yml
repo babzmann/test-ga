@@ -1,0 +1,39 @@
+name: testGA1
+on: workflow_dispatch
+jobs:
+
+  getCodeBase:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v2.8.0
+      
+  getGitVersion:
+    needs: getCodeBase
+    runs-on: ubuntu-latest
+    steps:
+      - name: GitVersion
+        run: git version
+
+  getNodeVersion:
+    needs: getGitVersion
+    runs-on: ubuntu-latest
+    steps:
+      - name: GetNode
+        run: node version
+      - name: addUser
+        run: sudo adduser tunde
+      - name: getUserList
+        run: sudo cat /etc/passwd
+      
+  installApache:
+    needs: getNodeVersion
+    runs-on: ubuntu-latest
+    steps:
+      - name: installApache
+        run: |
+          sudo apt update
+          sudo apt install apache2 -y
+          sudo apt list --installed
+        
+        
