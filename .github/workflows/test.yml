@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: GetNode
-        run: node version
+        run: node --version
       - name: addUser
         run: sudo adduser tunde
       - name: getUserList
